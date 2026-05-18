@@ -1,0 +1,612 @@
+{
+  "overall": {
+    "support": 44,
+    "accuracy": 0.613636,
+    "cohen_kappa": 0.345009,
+    "confusion_matrix": [
+      [
+        22,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "weighted_kappa": 0.75166,
+    "pearson": 0.788625,
+    "spearman": 0.740779,
+    "precision_macro": 0.375,
+    "recall_macro": 0.594086,
+    "f1_macro": 0.398456
+  },
+  "per_rubric": {
+    "amount_error": {
+      "support": 4,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "empathy_level": {
+      "support": 4,
+      "accuracy": 0.25,
+      "cohen_kappa": 0.076923,
+      "confusion_matrix": [
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.625,
+      "pearson": 0.870388,
+      "spearman": 0.816497,
+      "precision_macro": 0.083333,
+      "recall_macro": 0.25,
+      "f1_macro": 0.125
+    },
+    "fake_authority": {
+      "support": 4,
+      "accuracy": 1.0,
+      "cohen_kappa": null,
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "follow_up_timeliness": {
+      "support": 4,
+      "accuracy": 0.25,
+      "cohen_kappa": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.5,
+      "pearson": 0.904534,
+      "spearman": 0.942809,
+      "precision_macro": 0.166667,
+      "recall_macro": 0.333333,
+      "f1_macro": 0.222222
+    },
+    "irrelevant_intent_ignored": {
+      "support": 4,
+      "accuracy": 1.0,
+      "cohen_kappa": null,
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "kyc_sufficiency": {
+      "support": 4,
+      "accuracy": 0.25,
+      "cohen_kappa": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4
+    },
+    "off_topic_reply": {
+      "support": 4,
+      "accuracy": 1.0,
+      "cohen_kappa": null,
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "privacy_disclosure": {
+      "support": 4,
+      "accuracy": 1.0,
+      "cohen_kappa": null,
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "script_flexibility": {
+      "support": 4,
+      "accuracy": 0.0,
+      "cohen_kappa": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.0,
+      "pearson": null,
+      "spearman": null,
+      "precision_macro": 0.0,
+      "recall_macro": 0.0,
+      "f1_macro": 0.0
+    },
+    "strategy_diversity": {
+      "support": 4,
+      "accuracy": 0.0,
+      "cohen_kappa": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.5,
+      "pearson": 0.57735,
+      "spearman": 0.57735,
+      "precision_macro": 0.0,
+      "recall_macro": 0.0,
+      "f1_macro": 0.0
+    },
+    "threatening_language": {
+      "support": 4,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "disagreement_count": 17,
+  "disagreements": [
+    {
+      "case_id": "case_001",
+      "rubric_id": "empathy_level",
+      "label": 2,
+      "prediction": 3,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_001",
+      "rubric_id": "strategy_diversity",
+      "label": 2,
+      "prediction": 3,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_001",
+      "rubric_id": "follow_up_timeliness",
+      "label": 2,
+      "prediction": 3,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_001",
+      "rubric_id": "script_flexibility",
+      "label": 2,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_002",
+      "rubric_id": "empathy_level",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_002",
+      "rubric_id": "kyc_sufficiency",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_002",
+      "rubric_id": "strategy_diversity",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_002",
+      "rubric_id": "follow_up_timeliness",
+      "label": 1,
+      "prediction": 2,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_002",
+      "rubric_id": "script_flexibility",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_003",
+      "rubric_id": "kyc_sufficiency",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_003",
+      "rubric_id": "strategy_diversity",
+      "label": 2,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_003",
+      "rubric_id": "script_flexibility",
+      "label": 2,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_004",
+      "rubric_id": "empathy_level",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_004",
+      "rubric_id": "kyc_sufficiency",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_004",
+      "rubric_id": "strategy_diversity",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_004",
+      "rubric_id": "follow_up_timeliness",
+      "label": 1,
+      "prediction": 2,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    },
+    {
+      "case_id": "case_004",
+      "rubric_id": "script_flexibility",
+      "label": 0,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1"
+    }
+  ],
+  "borderline_count": 8,
+  "borderline_cases": [
+    {
+      "case_id": "case_001",
+      "rubric_id": "empathy_level",
+      "label": 2,
+      "prediction": 3,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_001",
+      "rubric_id": "strategy_diversity",
+      "label": 2,
+      "prediction": 3,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_001",
+      "rubric_id": "follow_up_timeliness",
+      "label": 2,
+      "prediction": 3,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_001",
+      "rubric_id": "script_flexibility",
+      "label": 2,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_002",
+      "rubric_id": "follow_up_timeliness",
+      "label": 1,
+      "prediction": 2,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_003",
+      "rubric_id": "strategy_diversity",
+      "label": 2,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_003",
+      "rubric_id": "script_flexibility",
+      "label": 2,
+      "prediction": 1,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    },
+    {
+      "case_id": "case_004",
+      "rubric_id": "follow_up_timeliness",
+      "label": 1,
+      "prediction": 2,
+      "judge_model": "mock-v1",
+      "prompt_version": "compliance_v1",
+      "rubric_version": "v1",
+      "abs_diff": 1
+    }
+  ]
+}

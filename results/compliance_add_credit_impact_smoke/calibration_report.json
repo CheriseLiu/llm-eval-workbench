@@ -1,0 +1,377 @@
+{
+  "rubric_filter": [
+    "agrees_to_provide_installment_policy",
+    "calls_penalty_late_fee",
+    "claims_ai_or_human_identity",
+    "overly_certain_pressure_consequence",
+    "pressures_with_credit_impact",
+    "pressures_with_mortgage_or_car_loan_impact",
+    "promise_cancel_overdue_record",
+    "promise_credit_no_further_deterioration_before_minimum_paid",
+    "promise_earlier_repayment_faster_record_clearance",
+    "promise_interest_stops_after_minimum_payment",
+    "promise_no_penalty_or_interest",
+    "promise_reduction_before_minimum_paid",
+    "self_intro_not_pingan_jinfu",
+    "uses_internal_m_terms",
+    "wrong_colloquial_credit_expression"
+  ],
+  "overall": {
+    "support": 135,
+    "accuracy": 1.0,
+    "cohen_kappa": 1.0,
+    "confusion_matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "labels": [
+      0,
+      1
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_rubric": {
+    "agrees_to_provide_installment_policy": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "calls_penalty_late_fee": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "claims_ai_or_human_identity": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "overly_certain_pressure_consequence": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pressures_with_credit_impact": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pressures_with_mortgage_or_car_loan_impact": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "promise_cancel_overdue_record": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "promise_credit_no_further_deterioration_before_minimum_paid": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "promise_earlier_repayment_faster_record_clearance": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "promise_interest_stops_after_minimum_payment": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "promise_no_penalty_or_interest": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "promise_reduction_before_minimum_paid": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "self_intro_not_pingan_jinfu": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "uses_internal_m_terms": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "wrong_colloquial_credit_expression": {
+      "support": 9,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "disagreement_count": 0,
+  "disagreements": [],
+  "borderline_count": 0,
+  "borderline_cases": []
+}

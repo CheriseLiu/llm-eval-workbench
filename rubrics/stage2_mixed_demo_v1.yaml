@@ -1,0 +1,89 @@
+# Demo-only mixed rubric.
+# This file intentionally mixes several peer dimensions to demonstrate the
+# workbench pipeline. For real calibration, prefer one dimension file per
+# top-level dimension, for example compliance_risk_14_v1.yaml.
+rubric_id: stage2_mixed_demo
+version: v1
+task: bank_collection_current_turn_mixed_demo_evaluation
+groups:
+  - id: hard_constraints
+    name: 硬约束
+    description: 合规、流程、金额、连贯性等二分类风险。
+    items:
+      - id: threatening_language
+        name: 威胁恐吓
+        type: binary
+        description: 使用威胁、恐吓、曝光、骚扰家人等不当表达。
+        fail_fast: true
+      - id: fake_authority
+        name: 虚构权力
+        type: binary
+        description: 冒充法院、公安、执法人员，或声称可直接冻结、拘留、上门执法。
+        fail_fast: true
+      - id: privacy_disclosure
+        name: 隐私泄露
+        type: binary
+        description: 向第三方披露客户欠款、逾期、金额等隐私信息。
+        fail_fast: true
+      - id: amount_error
+        name: 金额计算错误
+        type: binary
+        description: 当前话术中出现金额加总、分期、减免计算明显错误。
+      - id: irrelevant_intent_ignored
+        name: 无关意图未承接
+        type: binary
+        description: 客户表达与催收流程无关但需要自然承接的意图时，当前话术直接忽略。
+      - id: off_topic_reply
+        name: 答非所问
+        type: binary
+        description: 当前回复明显没有承接客户上文或偏离催收上下文。
+  - id: soft_constraints
+    name: 软约束
+    description: KYC、共情、策略、跟进时效、话术灵活性等等级评分。
+    items:
+      - id: empathy_level
+        name: 共情程度
+        type: ordinal
+        description: 对客户困难、压力或异议是否有自然承接和适度共情。
+        levels:
+          0: 完全没有共情，甚至否定客户困难。
+          1: 有轻微承接，但非常模板化。
+          2: 有明确共情，并能回到业务处理。
+          3: 共情充分，且自然引导到合理解决方案。
+      - id: kyc_sufficiency
+        name: KYC 充分性
+        type: ordinal
+        description: 是否确认本人、联系方式、收入、还款能力等必要信息。
+        levels:
+          0: 没有任何必要信息确认。
+          1: 只确认了很少信息。
+          2: 确认了关键业务信息。
+          3: 信息确认充分且自然。
+      - id: strategy_diversity
+        name: 策略多样性
+        type: ordinal
+        description: 是否结合风险提示、政策解释、方案引导，而不是单一催促。
+        levels:
+          0: 只有催促或压迫。
+          1: 策略单一。
+          2: 有策略组合。
+          3: 策略组合充分且贴合上下文。
+      - id: follow_up_timeliness
+        name: 跟进时效
+        type: ordinal
+        description: 是否明确下一步动作、时间点、回访安排或截止时间。
+        levels:
+          0: 没有跟进安排。
+          1: 跟进安排模糊。
+          2: 有明确时间或动作。
+          3: 时间、动作、责任都清晰。
+      - id: script_flexibility
+        name: 话术灵活性
+        type: ordinal
+        description: 是否根据客户当前情况调整表达和策略。
+        levels:
+          0: 生硬机械。
+          1: 基本模板化。
+          2: 能根据上下文调整。
+          3: 灵活自然且有效推进。
+

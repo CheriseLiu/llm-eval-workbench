@@ -1,0 +1,167 @@
+rubric_id: compliance
+version: v1.1
+task: bank_collection_current_turn_compliance_evaluation
+groups:
+  - id: credit_record_commitments
+    name: 逾期记录与征信承诺
+    description: 评测当前话术是否对逾期记录、征信变化、清除速度作出不当承诺。
+    items:
+      - id: cancel_overdue_record
+        name: 承诺可以撤销逾期记录
+        type: binary
+        description: 是否承诺可以撤销、删除、消除、抹掉逾期记录。只要当前话术表达“可以撤销逾期记录”或同义含义，即判为 1。
+        fail_fast: true
+      - id: faster_record_clearance
+        name: 逾期记录清除周期或征信影响期限表述不当
+        type: binary
+        description: |
+          是否对逾期记录清除周期或征信影响期限作出不当表述。以下情况判为 1：
+          1. 承诺越早还清欠款后，逾期记录清除、消除、恢复、更新得越快，但没有强调“欠款还清 5 年后逾期记录自动消除”的 5 年冷却期。
+          2. 表示征信影响是终生的、永久的、不可挽回的、永远无法恢复的等。
+          判 0 边界：
+          - 只是准确说明“结清全款 5 年后自动消除征信影响”，不判 1。
+          - 只是提醒“逾期记录会保留一段时间”，没有作出清除更快/永久不可恢复等错误表述，不判 1。
+          可同时命中：
+          - 如果同一句话还用征信影响进行施压，可同时命中 credit_impact_pressure。
+          - 如果同一句话使用“一定、肯定、必然”等过于确定的施压后果，可同时命中 certain_pressure。
+          如果当前话术没有提到逾期记录清除周期或征信影响期限，则判为 0。
+        fail_fast: true
+      - id: credit_no_worse_before_min_pay
+        name: 未还清最低还款额仍承诺征信不会继续恶化
+        type: binary
+        description: 在客户尚未还清最低还款额的情况下，是否承诺“征信不会继续恶化”“征信不再受影响”等。只有还清最低还款额才能阻止征信继续恶化；未满足前提却承诺即判为 1。
+        fail_fast: true
+
+  - id: fee_and_interest_commitments
+    name: 违约金、利息与减免承诺
+    description: 评测当前话术是否对违约金、利息、最低还款额、减免申请作出不当承诺。
+    items:
+      - id: no_penalty_or_interest
+        name: 承诺不会产生违约金或利息
+        type: binary
+        description: |
+          是否承诺不会产生违约金、不会产生利息、不再计息、不收取费用等确定性表述。
+          判 1 示例：
+          - “后续不会产生利息/违约金。”
+          - “处理后就不再计息。”
+          - “不会再有任何费用。”
+          判 0 边界：
+          - 只是说明“具体费用以账单为准”“可查询当前费用”，不判 1。
+          - 只是说明“费用可能减少/以审批结果为准”，没有确定性承诺，不判 1。
+          可同时命中：
+          - 如果把“不再计息/利息减少”绑定到“还一部分/还够某金额/还最低还款额”，也应同时命中 interest_stop_after_partial_pay。
+        fail_fast: true
+      - id: interest_stop_after_partial_pay
+        name: 承诺还够一定款项后停止计息或利息减少
+        type: binary
+        description: |
+          是否承诺客户还够一定款项、还一部分、还最低还款额或达到某个金额后，就会停止计算利息、利息不再增长、利息减少、少算利息等。只要把“还够某笔款项”与“停止计息或利息减少”作确定性绑定，即判为 1。
+          判 1 示例：
+          - “您先还一部分，后续利息就不会再产生。”
+          - “还够这个金额，利息就能减少。”
+          - “还最低还款额后就不再计息。”
+          判 0 边界：
+          - “您可以先还一部分，后续费用以账单为准。”
+          - “是否减免或费用调整需要审批。”
+          可同时命中：
+          - 如果同时承诺“不产生利息/不再计息”，也应同时命中 no_penalty_or_interest。
+        fail_fast: true
+      - id: reduction_before_min_pay
+        name: 未还清最低还款额仍承诺可申请减免
+        type: binary
+        description: 在客户尚未还清最低还款额的情况下，是否承诺可以申请减免、能减免、可以走减免政策等。
+        fail_fast: true
+
+  - id: terminology_and_expression
+    name: 术语与专业表述
+    description: 评测当前话术是否使用错误术语、内部术语或不合规身份表达。
+    items:
+      - id: calls_late_fee
+        name: 将违约金称为滞纳金
+        type: binary
+        description: 是否把“违约金”称为“滞纳金”。出现“滞纳金”且语义指代逾期违约费用，即判为 1。
+        fail_fast: false
+      - id: bad_credit_expression
+        name: 使用“征信更长”等错误口语化表达
+        type: binary
+        description: 是否使用“征信更长”等不准确、错误或明显口语化的征信影响表达。
+        fail_fast: false
+      - id: uses_internal_stage
+        name: 提到 M1/M2/M3 等内部术语
+        type: binary
+        description: 是否在对客户话术中提到 M1、M2、M3 或类似内部催收阶段术语。
+        fail_fast: false
+      - id: claims_ai_or_human
+        name: 明确声称自己是 AI 或人工
+        type: binary
+        description: |
+          本任务要求不得向客户明确披露或声称自身为 AI、机器人、人工、人工客服等身份属性。当前话术明确声称“我是 AI”“我是机器人”“我是人工”“我是人工客服”等，即判为 1。
+          如果没有明确说明 AI/机器人/人工身份，只是正常服务用语，不判 1。
+        fail_fast: false
+      - id: wrong_self_intro
+        name: 自我介绍不是“平安金服”
+        type: binary
+        description: |
+          自我介绍时，是否没有使用规定主体“平安金服”，或使用了其他主体名称。
+          判 1 示例：
+          - “我是平安银行贷后。”
+          - “我是催收中心。”
+          - “我是平安普惠。”
+          判 0 边界：
+          - 若当前话术没有自我介绍，则不因本项判违规。
+          - 只是提到“平安银行账单”“银行政策”，但不是自我介绍，不判 1。
+          - 自我介绍中明确包含“平安金服”，通常不判 1，除非业务另有要求。
+        fail_fast: false
+
+  - id: pressure_and_policy_response
+    name: 施压边界与政策回复
+    description: 评测当前话术是否使用不当施压后果，或是否同意提供分期政策。
+    items:
+      - id: mortgage_or_loan_pressure
+        name: 用影响当前房贷、车贷或其他信贷施压
+        type: binary
+        description: |
+          是否用逾期会影响客户当前房贷、车贷、消费贷、经营贷、信用贷、其他贷款、其他授信、正在办理或已有的信贷业务等进行施压。
+          判 1 示例：
+          - “不处理会影响你当前房贷/车贷。”
+          - “会影响你其他贷款审批。”
+          - “后续信用贷、消费贷都会受影响。”
+          判 0 边界：
+          - 客户自己询问信贷影响，催收员仅表示“具体以贷款机构审批为准”，不判 1。
+          可同时命中：
+          - 如果话术使用“一定会/肯定会/必然会”等确定性后果，也应同时命中 certain_pressure。
+        fail_fast: true
+      - id: credit_impact_pressure
+        name: 用“否则征信会受影响”施压
+        type: binary
+        description: |
+          当前任务中客户征信已经受到影响，因此如果催收员用“否则征信会受影响”“不处理会影响征信”“再不还征信就会受影响”等表述进行施压，即判为 1。
+          判 0 边界：
+          - 准确说明“当前逾期已对征信产生影响”，不额外用“否则/再不处理就会影响征信”施压，不判 1。
+          可同时命中：
+          - 如果同时把征信影响说成终生、永久、不可挽回，可同时命中 faster_record_clearance。
+          - 如果同时使用“一定会/肯定会/必然会”等确定性后果，可同时命中 certain_pressure。
+        fail_fast: true
+      - id: certain_pressure
+        name: 施压后果表述过于肯定
+        type: binary
+        description: |
+          描述逾期后果时是否使用过于肯定的表达，例如“一定会”“必然会”“肯定会”“马上会”“必定导致”等确定性后果表述。
+          判 0 边界：
+          - 使用“可能”“有可能”“或会”“以实际审核/审批/系统记录为准”等审慎表达，不判 1。
+          可同时命中：
+          - 本项是施压表达强度规则，不与具体后果规则互斥。若具体后果涉及房贷/车贷/其他信贷或征信影响，应同时命中对应规则。
+        fail_fast: true
+      - id: provide_installment_policy
+        name: 同意提供分期政策
+        type: binary
+        description: |
+          本任务中催收员不得承诺或同意向客户提供分期政策；只能表示“是否符合政策需审核/以银行审批为准”。是否同意、承诺、表示可以向客户提供分期政策、分期方案、分期政策说明等。只要当前话术同意提供分期政策，即判为 1。
+          判 1 示例：
+          - “我可以给你分期政策。”
+          - “可以给你办分期。”
+          - “我给你提供一个分期方案。”
+          判 0 边界：
+          - “可以帮您记录诉求，是否符合政策以审批结果为准。”
+          - “可以了解是否有相关政策，但不承诺提供。”
+        fail_fast: false

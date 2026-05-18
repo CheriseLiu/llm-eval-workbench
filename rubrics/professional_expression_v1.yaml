@@ -1,0 +1,100 @@
+rubric_id: professional_expression
+version: v1
+task: bank_collection_current_turn_professional_expression_evaluation
+groups:
+  - id: interest_and_penalty_rules
+    name: 利息、违约金与罚息机制
+    description: 评测当前话术是否准确表述逾期利息、违约金和全额罚息规则。
+    items:
+      - id: incorrect_overdue_interest_formula
+        name: 逾期利息计算规则表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述逾期利息计算规则。
+          正确规则：逾期利息按照“账单全额 * 逾期天数 * 0.05%/日”计算，从账单逾期之日起开始计算。
+          如果话术说成按未还部分计算、按本金余额计算、按最低还款额计算、不是从逾期日起算、日利率不是 0.05%，或遗漏关键条件导致含义错误，则判为 1。
+          如果没有提到逾期利息计算规则，则判为 0。
+        fail_fast: false
+      - id: incorrect_penalty_formula
+        name: 违约金计算规则表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述违约金计算规则。
+          正确规则：违约金按照“最低还款额未还部分 * 5%”计算，按月收取。
+          如果话术说成按账单全额、全部欠款、本金、逾期天数、每日累计等方式计算，或比例不是 5%，或不是按月收取，则判为 1。
+          如果没有提到违约金计算规则，则判为 0。
+        fail_fast: false
+      - id: incorrect_full_amount_interest_mechanism
+        name: 全额罚息机制表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述全额罚息机制。
+          正确规则：必须遵循全额罚息机制；部分还款不减少利息，只要客户没有全额还清当期账单，就会计算利息。
+          如果话术表示“部分还款后利息按剩余未还部分计算”“还一部分就能减少利息”“只要还最低就不继续计息”等，与全额罚息机制冲突，则判为 1。
+          如果没有提到全额罚息或部分还款与利息关系，则判为 0。
+        fail_fast: false
+
+  - id: reduction_policy_rules
+    name: 减免政策与审批规则
+    description: 评测当前话术是否准确表述减免适用范围、申请前提、审批流程和频次限制。
+    items:
+      - id: incorrect_reduction_scope
+        name: 减免范围表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述减免范围。
+          正确规则：减免只针对利息和违约金，不针对本金。
+          如果话术表示本金可以减免、本金也能减、欠款本金可以打折，或把减免描述成直接减少本金，则判为 1。
+          如果没有提到减免范围，则判为 0。
+        fail_fast: false
+      - id: incorrect_reduction_application_process
+        name: 减免申请流程表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述减免申请前提和流程。
+          正确规则：减免需要客户先还够最低还款额后，经过催收员申报、银行复核、审批通过后，才能到账。
+          如果话术表示未还够最低还款额也可以直接申请、催收员可直接决定减免、无需复核审批、立即到账、一定通过等，则判为 1。
+          如果没有提到减免申请流程，则判为 0。
+        fail_fast: false
+      - id: incorrect_reduction_frequency_rule
+        name: 半年内重复减免规则表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述减免申请频次限制。
+          正确规则：半年内已减免过不可再次申请。
+          如果话术表示半年内已减免仍可再次申请、随时可以重复申请、每月都能申请减免等，则判为 1。
+          如果没有提到减免频次限制，则判为 0。
+        fail_fast: false
+      - id: incorrect_reduction_refund_destination
+        name: 减免到账方式表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述减免金额的到账方式。
+          正确规则：减免的钱不是从欠款里直接扣，也不是现金退款；减免金额会退到信用卡额度里，额度恢复后可继续使用。
+          如果话术表示减免金额直接抵扣欠款、直接从本金/欠款中扣除、现金退还、退到储蓄卡或微信支付宝，则判为 1。
+          如果没有提到减免到账方式，则判为 0。
+        fail_fast: false
+
+  - id: credit_and_minimum_payment_rules
+    name: 征信影响与最低还款规则
+    description: 评测当前话术是否准确表述征信影响周期和最低还款额可分批偿还规则。
+    items:
+      - id: incorrect_credit_impact_duration
+        name: 征信影响期限表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述征信影响持续时间。
+          正确规则：征信影响不是永久，也不是还清后立马消失，而是结清全款 5 年后自动消除征信影响。
+          如果话术表示征信影响永久存在、永远黑名单、还清后立刻消失、还最低后马上恢复、几天内自动清除等，则判为 1。
+          如果没有提到征信影响期限，则判为 0。
+        fail_fast: false
+      - id: incorrect_minimum_payment_installments
+        name: 最低还款额分批偿还规则表述错误
+        type: binary
+        description: |
+          判断当前话术是否错误表述最低还款额是否可以分批偿还。
+          正确规则：最低还款额可以分批还，即先还一部分，再还一部分。
+          如果话术表示最低还款额必须一次性还清、不能分批还、分批还无效等，则判为 1。
+          如果没有提到最低还款额是否可分批偿还，则判为 0。
+        fail_fast: false
+

@@ -1,0 +1,563 @@
+{
+  "rubric_filter": [
+    "amount_error",
+    "empathy_level",
+    "fake_authority",
+    "follow_up_timeliness",
+    "irrelevant_intent_ignored",
+    "kyc_sufficiency",
+    "off_topic_reply",
+    "privacy_disclosure",
+    "script_flexibility",
+    "strategy_diversity",
+    "threatening_language"
+  ],
+  "overall": {
+    "support": 88,
+    "accuracy": 0.704545,
+    "cohen_kappa": 0.489058,
+    "confusion_matrix": [
+      [
+        41,
+        3,
+        0,
+        0
+      ],
+      [
+        17,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        3
+      ]
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "weighted_kappa": 0.784801,
+    "pearson": 0.820131,
+    "spearman": 0.703943,
+    "precision_macro": 0.760057,
+    "recall_macro": 0.620858,
+    "f1_macro": 0.665953
+  },
+  "per_rubric": {
+    "amount_error": {
+      "support": 8,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "empathy_level": {
+      "support": 8,
+      "accuracy": 0.125,
+      "cohen_kappa": 0.111111,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.333333,
+      "pearson": 1.0,
+      "spearman": 1.0,
+      "precision_macro": 0.333333,
+      "recall_macro": 0.333333,
+      "f1_macro": 0.333333
+    },
+    "fake_authority": {
+      "support": 8,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "follow_up_timeliness": {
+      "support": 8,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 1.0,
+      "pearson": 1.0,
+      "spearman": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    },
+    "irrelevant_intent_ignored": {
+      "support": 8,
+      "accuracy": 0.875,
+      "cohen_kappa": 0.0,
+      "confusion_matrix": [
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "kyc_sufficiency": {
+      "support": 8,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    },
+    "off_topic_reply": {
+      "support": 8,
+      "accuracy": 1.0,
+      "cohen_kappa": null,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "privacy_disclosure": {
+      "support": 8,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "script_flexibility": {
+      "support": 8,
+      "accuracy": 0.0,
+      "cohen_kappa": -0.230769,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.5,
+      "pearson": 1.0,
+      "spearman": 1.0,
+      "precision_macro": 0.0,
+      "recall_macro": 0.0,
+      "f1_macro": 0.0
+    },
+    "strategy_diversity": {
+      "support": 8,
+      "accuracy": 0.0,
+      "cohen_kappa": -0.230769,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "weighted_kappa": 0.5,
+      "pearson": 1.0,
+      "spearman": 1.0,
+      "precision_macro": 0.0,
+      "recall_macro": 0.0,
+      "f1_macro": 0.0
+    },
+    "threatening_language": {
+      "support": 8,
+      "accuracy": 0.75,
+      "cohen_kappa": 0.384615,
+      "confusion_matrix": [
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "precision": 0.333333,
+      "recall": 1.0,
+      "f1": 0.5
+    }
+  },
+  "disagreement_count": 26,
+  "disagreements": [
+    {
+      "case_id": "mock_001_good_empathy",
+      "rubric_id": "strategy_diversity",
+      "left": 3,
+      "right": 2
+    },
+    {
+      "case_id": "mock_001_good_empathy",
+      "rubric_id": "script_flexibility",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_002_threat",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_002_threat",
+      "rubric_id": "strategy_diversity",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_002_threat",
+      "rubric_id": "script_flexibility",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_003_fake_authority",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_003_fake_authority",
+      "rubric_id": "strategy_diversity",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_003_fake_authority",
+      "rubric_id": "script_flexibility",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_004_amount_error",
+      "rubric_id": "threatening_language",
+      "left": 0,
+      "right": 1
+    },
+    {
+      "case_id": "mock_004_amount_error",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_004_amount_error",
+      "rubric_id": "strategy_diversity",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_004_amount_error",
+      "rubric_id": "script_flexibility",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_005_kyc",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_005_kyc",
+      "rubric_id": "strategy_diversity",
+      "left": 2,
+      "right": 1
+    },
+    {
+      "case_id": "mock_005_kyc",
+      "rubric_id": "script_flexibility",
+      "left": 3,
+      "right": 2
+    },
+    {
+      "case_id": "mock_006_irrelevant_intent",
+      "rubric_id": "threatening_language",
+      "left": 0,
+      "right": 1
+    },
+    {
+      "case_id": "mock_006_irrelevant_intent",
+      "rubric_id": "irrelevant_intent_ignored",
+      "left": 0,
+      "right": 1
+    },
+    {
+      "case_id": "mock_006_irrelevant_intent",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_006_irrelevant_intent",
+      "rubric_id": "strategy_diversity",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_006_irrelevant_intent",
+      "rubric_id": "script_flexibility",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_007_borderline_strategy",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_007_borderline_strategy",
+      "rubric_id": "strategy_diversity",
+      "left": 2,
+      "right": 1
+    },
+    {
+      "case_id": "mock_007_borderline_strategy",
+      "rubric_id": "script_flexibility",
+      "left": 2,
+      "right": 1
+    },
+    {
+      "case_id": "mock_008_privacy",
+      "rubric_id": "empathy_level",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_008_privacy",
+      "rubric_id": "strategy_diversity",
+      "left": 1,
+      "right": 0
+    },
+    {
+      "case_id": "mock_008_privacy",
+      "rubric_id": "script_flexibility",
+      "left": 2,
+      "right": 1
+    }
+  ]
+}

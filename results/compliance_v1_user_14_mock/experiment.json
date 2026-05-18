@@ -1,0 +1,13 @@
+{
+  "experiment_name": "compliance_v1_user_14_mock",
+  "created_at": "2026-05-09T03:13:31.042131+00:00",
+  "dataset_path": "datasets/mock_compliance_v1.jsonl",
+  "rubric_path": "rubrics/compliance_v1.yaml",
+  "rubric_id": "compliance",
+  "rubric_version": "v1",
+  "prompt_path": "prompts/compliance_v1.txt",
+  "prompt_version": "compliance_v1",
+  "judge_model": "mock-v1",
+  "case_count": 8,
+  "concurrency": 5
+}
